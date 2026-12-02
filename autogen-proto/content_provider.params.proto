@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package content_provider;
+
+message CreationOption {
+  .content_provider.ContentProviderType provider = 1;
+}
+
+enum ContentProviderType {
+  CONTENT_PROVIDER_TYPE_UNSPECIFIED = 0;
+  APLAY = 1;
+  MOCK = 100;
+}
+

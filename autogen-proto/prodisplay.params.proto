@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package prodisplay;
+
+option csharp_namespace = "Pro.SerializationInterop.ProDisplay";
+option swift_prefix = "RVData_ProDisplay_";
+
+message CreationOption {
+  uint64 procore_instance = 1;
+}
+

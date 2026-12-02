@@ -50,6 +50,29 @@ message RenderLayer {
     int32 segment_size = 1;
   }
 
+  message TextAnimation {
+    message SegmentBounds {
+      .rv.data.Graphics.Rect bounds = 1;
+      .rv.data.Graphics.Point offset = 2;
+      uint32 texture_atlas_index = 3;
+    }
+
+    message TextureAtlas {
+      .rv.data.Graphics.Rect bounds = 1;
+    }
+
+    enum Grouping {
+      CHARACTER = 0;
+      WORD = 1;
+      LINE = 2;
+      ALL = 3;
+    }
+
+    repeated .rv.data.RenderLayer.TextAnimation.SegmentBounds segments = 1;
+    .rv.data.RenderLayer.TextAnimation.Grouping grouping = 2;
+    repeated .rv.data.RenderLayer.TextAnimation.TextureAtlas texture_atlases = 3;
+  }
+
   .rv.data.Graphics.Rect bounds = 9;
   .rv.data.Graphics.Element.FlipMode flip_mode = 10;
   double rotation = 11;
@@ -66,6 +89,7 @@ message RenderLayer {
     .rv.data.Slide.Element.DataLink.SlideImage slide_image = 7;
     .rv.data.Slide.Element.DataLink.Zone zone = 8;
   }
+  optional .rv.data.RenderLayer.TextAnimation text_animation = 15;
 }
 
 message SlideElement {

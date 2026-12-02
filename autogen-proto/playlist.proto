@@ -8,6 +8,7 @@ option swift_prefix = "RVData_";
 
 import "action.proto";
 import "color.proto";
+import "contentProvider.proto";
 import "cue.proto";
 import "customOptions.proto";
 import "hotKey.proto";
@@ -78,7 +79,14 @@ message Playlist {
   oneof LinkData {
     .rv.data.Playlist.FolderDirectory smart_directory = 14;
     .rv.data.PlanningCenterPlan pco_plan = 15;
+    .rv.data.ProviderInfo provider_info = 17;
   }
+}
+
+message PlaylistLocal {
+  .rv.data.UUID uuid = 1;
+  bool expanded = 2;
+  repeated .rv.data.PlaylistLocal playlists = 3;
 }
 
 message PlaylistItem {
@@ -93,6 +101,7 @@ message PlaylistItem {
     .rv.data.Action.ContentDestination content_destination = 3;
     .rv.data.MusicKeyScale user_music_key = 4;
     string arrangement_name = 5;
+    .rv.data.ProviderInfo provider = 6;
   }
 
   message PlanningCenter {
@@ -115,5 +124,42 @@ message PlaylistItem {
     .rv.data.PlaylistItem.PlanningCenter planning_center = 6;
     .rv.data.PlaylistItem.Placeholder placeholder = 8;
   }
+}
+
+message PlaylistNode {
+  message Group {
+  }
+
+  message Playlist {
+    oneof LinkData {
+      .rv.data.Playlist.FolderDirectory smart_directory = 1;
+      .rv.data.PlanningCenterPlan pco_plan = 2;
+      .rv.data.ProviderInfo provider_info = 3;
+    }
+  }
+
+  message Item {
+    bool is_hidden = 1;
+    oneof ItemType {
+      .rv.data.PlaylistItem.Header header = 2;
+      .rv.data.PlaylistItem.Presentation presentation = 3;
+      .rv.data.Cue cue = 4;
+      .rv.data.PlaylistItem.PlanningCenter planning_center = 5;
+      .rv.data.PlaylistItem.Placeholder placeholder = 6;
+    }
+  }
+
+  .rv.data.UUID uuid = 1;
+  string name = 2;
+  oneof Kind {
+    .rv.data.PlaylistNode.Group group = 3;
+    .rv.data.PlaylistNode.Playlist playlist = 4;
+    .rv.data.PlaylistNode.Item item = 5;
+  }
+}
+
+message PlaylistNodeLocal {
+  .rv.data.UUID uuid = 1;
+  bool expanded = 2;
 }
 

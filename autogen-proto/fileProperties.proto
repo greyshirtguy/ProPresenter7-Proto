@@ -11,6 +11,8 @@ import "url.proto";
 
 message FileProperties {
   message RemoteProperties {
+    reserved "aplay";
+    reserved 2;
     message ProContent {
       string download_identifier = 1;
     }
@@ -20,5 +22,20 @@ message FileProperties {
 
   .rv.data.URL local_url = 1;
   .rv.data.FileProperties.RemoteProperties remote_properties = 2;
+}
+
+message SourceInfo {
+  message FileProperties {
+    .rv.data.URL url = 1;
+  }
+
+  message HLSProperties {
+    string url = 1;
+  }
+
+  oneof SourceType {
+    .rv.data.SourceInfo.FileProperties file = 1;
+    .rv.data.SourceInfo.HLSProperties hls = 2;
+  }
 }
 

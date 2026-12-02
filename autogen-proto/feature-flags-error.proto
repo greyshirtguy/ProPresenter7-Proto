@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package feature_flags;
+
+option csharp_namespace = "Pro.SerializationInterop.RVProtoData.FeatureFlags";
+option swift_prefix = "RVData_FeatureFlags_";
+
+message Error {
+  int32 code = 1;
+  string message = 2;
+}
+

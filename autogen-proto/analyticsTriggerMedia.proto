@@ -142,6 +142,23 @@ message AirCastAudio {
   bool password_enabled = 1;
 }
 
+message MediaStream {
+  enum Provider {
+    PROVIDER_UNSPECIFIED = 0;
+    NONE = 1;
+    APLAY = 2;
+  }
+
+  enum StreamType {
+    STREAM_TYPE_UNSPECIFIED = 0;
+    VIDEO = 1;
+    AUDIO = 2;
+  }
+
+  .rv.analytics.trigger.media.MediaStream.Provider provider = 1;
+  .rv.analytics.trigger.media.MediaStream.StreamType stream_type = 2;
+}
+
 enum CompletionTarget {
   NONE = 0;
   NEXT = 1;

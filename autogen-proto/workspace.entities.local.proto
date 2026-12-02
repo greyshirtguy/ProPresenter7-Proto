@@ -8,10 +8,10 @@ option swift_prefix = "RVData_Service_Workspace_Local_";
 import "document.entities.proto";
 
 message Metadata {
-  string pro_version = 2;
+  string schema_version = 2;
   string name = 3;
   string path = 4;
-  optional string uuid = 1;
+  optional string cloud_uuid = 1;
 }
 
 message Workspace {
